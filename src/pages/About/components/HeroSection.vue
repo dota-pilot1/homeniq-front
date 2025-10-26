@@ -1,221 +1,324 @@
 <template>
   <section class="hero-section">
-    <div class="hero-background" :style="{ transform: `translateY(${parallaxOffset}px)` }"></div>
-    <div class="hero-content">
-      <h1 class="hero-title">
-        <span class="gradient-text">Vue Shopping</span>
-      </h1>
-      <p class="hero-subtitle">
-        {{ displayedText }}<span class="cursor">|</span>
-      </p>
-      <div class="hero-cta">
-        <router-link to="/" class="cta-button primary">쇼핑 시작하기</router-link>
-        <router-link to="#features" class="cta-button secondary">더 알아보기</router-link>
+    <div class="hero-container">
+      <!-- 왼쪽: 텍스트 영역 -->
+      <div class="hero-text">
+        <h1 class="hero-title">
+          홈 IoT 제어
+        </h1>
+        <p class="hero-description">
+          홈패드와 연결된 홈닉 앱으로<br>
+          24시간 어디서나 가능한<br>
+          <strong>삶의 공간 컨트롤</strong>
+        </p>
+        <p class="hero-sub">
+          우리집 조명, 에어컨 등 집안의 기기를 스마트하게 제어하고<br>
+          차량관리까지 일상의 편리함을 누려보세요
+        </p>
       </div>
+
+      <!-- 오른쪽: 모바일 목업 -->
+      <div class="hero-mockup">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="app-preview">
+              <div class="status-bar">9:41</div>
+              <div class="app-header">홈 그라운드</div>
+              <div class="iot-grid">
+                <div class="iot-card">💡<br><span>조명</span></div>
+                <div class="iot-card">❄️<br><span>에어컨</span></div>
+                <div class="iot-card">🏠<br><span>온도</span></div>
+                <div class="iot-card">🚗<br><span>차량</span></div>
+              </div>
+              <div class="temperature-card">
+                <div class="temp-icon">💡</div>
+                <div class="temp-value">26°C</div>
+                <div class="temp-label">거실</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 네비게이션 화살표 -->
+      <button class="nav-arrow prev" @click="$emit('prev')">←</button>
+      <button class="nav-arrow next" @click="$emit('next')">→</button>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue';
-import { useScrollParallax } from '@/composables/useScrollParallax';
-
-const { parallaxOffset } = useScrollParallax({ speed: 0.3 });
-
-const fullText = '현대적인 쇼핑 경험을 제공합니다';
-const displayedText = ref('');
-let typingInterval: number;
-
-onMounted(() => {
-  let currentIndex = 0;
-  typingInterval = window.setInterval(() => {
-    if (currentIndex <= fullText.length) {
-      displayedText.value = fullText.slice(0, currentIndex);
-      currentIndex++;
-    } else {
-      clearInterval(typingInterval);
-    }
-  }, 100);
-});
-
-onUnmounted(() => {
-  if (typingInterval) {
-    clearInterval(typingInterval);
-  }
-});
+// 이벤트 emit 정의
+defineEmits(['prev', 'next']);
 </script>
 
 <style scoped>
 .hero-section {
   position: relative;
-  min-height: 600px;
+  min-height: 100vh;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  margin: -2rem -2rem 4rem -2rem;
+  padding: 4rem 2rem;
 }
 
-.hero-background {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-  background-size: 200% 200%;
-  animation: gradientShift 15s ease infinite;
-  z-index: 0;
+:global(.dark) .hero-section {
+  background: #0f0f0f;
 }
 
-.hero-background::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
-              radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
-  animation: float 20s ease-in-out infinite;
-}
-
-@keyframes gradientShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(30px, -30px) scale(1.1);
-  }
-}
-
-.hero-content {
+.hero-container {
+  max-width: 1400px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
   position: relative;
-  z-index: 1;
-  text-align: center;
-  color: white;
-  padding: 2rem;
-  max-width: 800px;
+}
+
+/* 왼쪽 텍스트 영역 */
+.hero-text {
+  animation: fadeInLeft 0.8s ease-out;
 }
 
 .hero-title {
-  font-size: 4rem;
-  font-weight: 800;
-  margin-bottom: 1.5rem;
-  animation: fadeInUp 1s ease-out;
-}
-
-.gradient-text {
-  background: linear-gradient(45deg, #fff, #f0f0f0, #fff);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shimmer 3s linear infinite;
-}
-
-@keyframes shimmer {
-  to {
-    background-position: 200% center;
-  }
-}
-
-.hero-subtitle {
-  font-size: 1.5rem;
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1.1;
   margin-bottom: 2rem;
-  opacity: 0.95;
-  animation: fadeInUp 1s ease-out 0.3s both;
-  min-height: 2rem;
+  color: #000;
 }
 
-.cursor {
-  animation: blink 1s step-end infinite;
+:global(.dark) .hero-title {
+  color: #fff;
 }
 
-@keyframes blink {
-  0%, 50% {
-    opacity: 1;
-  }
-  51%, 100% {
-    opacity: 0;
-  }
+.hero-description {
+  font-size: 1.8rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: #333;
 }
 
-.hero-cta {
+:global(.dark) .hero-description {
+  color: #e5e5e5;
+}
+
+.hero-description strong {
+  font-weight: 700;
+}
+
+.hero-sub {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #666;
+}
+
+:global(.dark) .hero-sub {
+  color: #999;
+}
+
+/* 오른쪽 모바일 목업 */
+.hero-mockup {
   display: flex;
-  gap: 1rem;
   justify-content: center;
-  animation: fadeInUp 1s ease-out 0.6s both;
+  align-items: center;
+  animation: fadeInRight 0.8s ease-out;
 }
 
-.cta-button {
-  padding: 1rem 2rem;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 1.1rem;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  display: inline-block;
+.phone-frame {
+  width: 320px;
+  height: 650px;
+  background: #1a1a1a;
+  border-radius: 40px;
+  padding: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  position: relative;
 }
 
-.cta-button.primary {
+.phone-frame::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 25px;
+  background: #1a1a1a;
+  border-radius: 0 0 20px 20px;
+  z-index: 10;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%);
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.app-preview {
+  width: 100%;
+  height: 100%;
+  padding: 3rem 1.5rem 1.5rem;
+}
+
+.status-bar {
+  text-align: center;
+  font-size: 0.875rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.app-header {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 2rem;
+}
+
+.iot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.iot-card {
   background: white;
-  color: #667eea;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.cta-button.primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+.iot-card span {
+  display: block;
+  font-size: 0.875rem;
+  color: #666;
+  margin-top: 0.5rem;
 }
 
-.cta-button.secondary {
-  background: rgba(255, 255, 255, 0.2);
+.temperature-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  padding: 2rem;
   color: white;
-  border: 2px solid white;
-  backdrop-filter: blur(10px);
+  text-align: center;
 }
 
-.cta-button.secondary:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
+.temp-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
 }
 
-@keyframes fadeInUp {
+.temp-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.temp-label {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* 네비게이션 화살표 */
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: #333;
+}
+
+:global(.dark) .nav-arrow {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.nav-arrow:hover {
+  background: rgba(0, 0, 0, 0.1);
+  transform: translateY(-50%) scale(1.1);
+}
+
+:global(.dark) .nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-arrow.prev {
+  left: -80px;
+}
+
+.nav-arrow.next {
+  right: -80px;
+}
+
+/* 애니메이션 */
+@keyframes fadeInLeft {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateX(-30px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+  }
+
+  .nav-arrow {
+    display: none;
   }
 }
 
 @media (max-width: 768px) {
-  .hero-section {
-    min-height: 500px;
-  }
-
   .hero-title {
     font-size: 2.5rem;
   }
 
-  .hero-subtitle {
-    font-size: 1.2rem;
+  .hero-description {
+    font-size: 1.3rem;
   }
 
-  .hero-cta {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .cta-button {
-    width: 100%;
-    max-width: 300px;
+  .phone-frame {
+    width: 280px;
+    height: 570px;
   }
 }
 </style>

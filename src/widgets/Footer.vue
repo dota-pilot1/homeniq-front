@@ -1,7 +1,7 @@
 <template>
   <footer class="footer">
     <div class="footer-container">
-      <p>&copy; 2025 Vue Shopping. All rights reserved.</p>
+      <p>&copy; 2025 Super-HomeniQ. All rights reserved.</p>
     </div>
   </footer>
 </template>

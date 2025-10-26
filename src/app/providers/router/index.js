@@ -3,6 +3,7 @@ import HomePage from '@/pages/Home/index.vue'
 import AboutPage from '@/pages/About/index.vue'
 import SignupPage from '@/pages/Signup/index.vue'
 import LoginPage from '@/pages/Login/index.vue'
+import ResidentsPage from '@/pages/Residents/index.vue'
 
 const routes = [
   {
@@ -24,6 +25,11 @@ const routes = [
     path: '/signup',
     name: 'Signup',
     component: SignupPage
+  },
+  {
+    path: '/residents',
+    name: 'Residents',
+    component: ResidentsPage
   }
 ]
 

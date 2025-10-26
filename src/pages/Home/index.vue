@@ -3,7 +3,7 @@
     <!-- 로그인한 경우 환영 메시지 -->
     <div v-if="userStore.isLoggedIn" class="welcome-section">
       <h1 class="welcome-title">👋 환영합니다, {{ userStore.user?.name }}님!</h1>
-      <p class="welcome-message">HomeniQ 쇼핑몰에 오신 것을 환영합니다.</p>
+      <p class="welcome-message">Super-HomeniQ에 오신 것을 환영합니다.</p>
       
       <div class="user-info-card">
         <h2>내 정보</h2>

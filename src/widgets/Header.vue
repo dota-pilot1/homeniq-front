@@ -4,8 +4,8 @@
       <!-- 왼쪽: 로고 -->
       <div class="logo">
         <router-link to="/">
-          <span class="logo-icon">🛒</span>
-          <span class="logo-text">Vue Shopping</span>
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">Super-HomeniQ</span>
         </router-link>
       </div>
 
@@ -13,6 +13,7 @@
       <nav class="nav">
         <router-link to="/" class="nav-link">홈</router-link>
         <router-link to="/about" class="nav-link">소개</router-link>
+        <router-link to="/residents" class="nav-link">주민관리</router-link>
       </nav>
 
       <!-- 오른쪽: 다크모드 토글 + 인증 버튼 -->
